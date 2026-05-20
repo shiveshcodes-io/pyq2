@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML Solutions — Assignment 3 & 4</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700&display=swap');
+  :root{--bg:#0d0f18;--sur:#161922;--sur2:#1e2130;--bdr:#272b40;--acc:#7c6aff;--grn:#3de87b;--red:#ff6b6b;--yel:#f9ca24;--cyn:#38f9d7;--txt:#e4e7f5;--mut:#7a7f9a;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--txt);line-height:1.75;font-size:15px;}
+  .hero{background:linear-gradient(135deg,#161922,#0d0f18);border-bottom:2px solid var(--acc);padding:42px 40px 30px;text-align:center;}
+  .hero h1{font-family:'Playfair Display',serif;font-size:2.3rem;color:#fff;}
+  .hero h1 span{color:var(--acc);}
+  .hero p{color:var(--mut);margin-top:6px;}
+  .badges{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+  .badge{padding:5px 14px;border-radius:20px;font-size:0.8rem;font-weight:800;border:1px solid;}
+  .con{max-width:1060px;margin:0 auto;padding:30px 36px 60px;}
+  .ph{border-radius:14px;padding:20px 26px;margin:32px 0 22px;border:1px solid;}
+  .ph h2{font-size:1.35rem;font-weight:800;}
+  .ph p{margin-top:4px;font-size:0.86rem;opacity:0.8;}
+  .qlabel{padding:6px 0 10px;font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--mut);font-weight:800;}
+  .qb{background:var(--sur);border:1px solid var(--bdr);border-radius:12px;margin-bottom:18px;overflow:hidden;}
+  .qh{display:flex;align-items:flex-start;gap:13px;padding:16px 20px;border-bottom:1px solid var(--bdr);}
+  .qn{font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;padding:4px 12px;border-radius:20px;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+  .qt{font-weight:700;font-size:0.93rem;line-height:1.5;}
+  .qm{font-size:0.74rem;color:var(--mut);margin-top:3px;}
+  .qdy{padding:20px 24px;}
+  .skipped{background:rgba(255,107,107,0.06);border:1px solid rgba(255,107,107,0.25);border-radius:12px;padding:14px 18px;margin-bottom:14px;display:flex;gap:10px;align-items:center;font-size:0.86rem;color:var(--mut);}
+  h4{color:var(--yel);font-size:0.9rem;font-weight:800;margin:14px 0 8px;display:flex;align-items:center;gap:7px;}
+  p{margin-bottom:8px;font-size:0.9rem;}
+  ul,ol{padding-left:20px;margin-bottom:8px;font-size:0.9rem;}
+  li{margin-bottom:5px;}
+  .cl{border-radius:8px;padding:11px 15px;margin:9px 0;border-left:3px solid;font-size:0.88rem;}
+  .cd{background:rgba(124,106,255,0.08);border-color:var(--acc);}
+  .ct{background:rgba(61,232,123,0.07);border-color:var(--grn);}
+  .ck{background:rgba(249,202,36,0.07);border-color:var(--yel);}
+  .fm{background:#10121b;border:1px solid var(--bdr);border-radius:8px;padding:11px 15px;margin:9px 0;font-family:'Fira Code',monospace;font-size:0.88rem;}
+  .fm .fl{color:#a78bfa;margin:3px 0;}
+  .fm .fl span{color:var(--yel);}
+  .fm .fl em{color:var(--grn);font-style:normal;}
+  .num{background:linear-gradient(135deg,#10121b,#161922);border:2px solid rgba(255,107,107,0.38);border-radius:11px;padding:18px 22px;margin:12px 0;}
+  .nt{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.5px;color:var(--red);font-weight:800;margin-bottom:10px;}
+  .st{display:flex;gap:11px;margin-bottom:11px;align-items:flex-start;}
+  .sn{background:var(--acc);color:#fff;width:23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.73rem;font-weight:800;flex-shrink:0;margin-top:2px;}
+  .sc{flex:1;font-size:0.88rem;}
+  .sc strong{color:var(--grn);}
+  .dt{width:100%;border-collapse:collapse;margin:9px 0;font-size:0.83rem;}
+  .dt th{background:var(--sur2);padding:8px 11px;text-align:left;border:1px solid var(--bdr);color:var(--yel);font-weight:700;}
+  .dt td{padding:7px 11px;border:1px solid var(--bdr);}
+  .dt tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
+  .dt .hl td{background:rgba(124,106,255,0.1);}
+  .ab{background:rgba(61,232,123,0.08);border:1px solid rgba(61,232,123,0.28);border-radius:8px;padding:11px 15px;margin:9px 0;font-size:0.88rem;}
+  .ab strong{color:var(--grn);}
+  .dg{background:#10121b;border:1px solid var(--bdr);border-radius:10px;padding:14px;margin:11px 0;overflow-x:auto;}
+  .cg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:11px 0;}
+  .cc{background:var(--sur2);border:1px solid var(--bdr);border-radius:8px;padding:13px;}
+  .cc h5{font-size:0.8rem;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:7px;padding-bottom:6px;border-bottom:1px solid var(--bdr);}
+  .cc ul{padding-left:15px;font-size:0.83rem;}
+  code{font-family:'Fira Code',monospace;background:var(--sur2);padding:2px 6px;border-radius:4px;font-size:0.83em;color:#a78bfa;}
+  .g{color:var(--grn);font-weight:700;}
+  .r{color:var(--red);}
+  .y{color:var(--yel);}
+  .fa{font-size:1.05rem;font-weight:800;color:var(--grn);padding:3px 0;}
+  @media(max-width:680px){.con{padding:14px 12px 40px;}.cg{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>ML <span>Solutions</span> — Assignment 3 & 4</h1>
+  <p>Detailed Step-by-Step Answers | Syllabus-Aligned Only</p>
+  <div class="badges">
+    <span class="badge" style="color:#ff6b6b;border-color:#ff6b6b;">⛔ Out-of-Syllabus = Skipped</span>
+    <span class="badge" style="color:#3de87b;border-color:#3de87b;">✅ Full Solutions Given</span>
+    <span class="badge" style="color:#f9ca24;border-color:#f9ca24;">Paper 32347607 + Paper 2336</span>
+  </div>
+</div>
+
+<div class="con">
+
+<!-- ======= PAPER 1: Assignment-3 (32347607) ======= -->
+<div class="ph" style="background:linear-gradient(135deg,rgba(124,106,255,0.1),rgba(124,106,255,0.03));border-color:rgba(124,106,255,0.4);">
+  <h2>📄 Paper — Assignment 3 (Code: 32347607)</h2>
+  <p>B.Sc. (H) Computer Science DSE-3 | Machine Learning | Sem VI | Max Marks: 75 | Attempt any 4</p>
+</div>
+<div class="qlabel">All 6 Questions are IN Syllabus ✅</div>
+
+<!-- Q1 -->
+<div class="qb">
+  <div class="qh">
+    <span class="qn" style="background:rgba(124,106,255,0.15);color:var(--acc);">Q 1</span>
+    <div><div class="qt">Mention assumptions of Naive Bayes. State advantages. Train Naive Bayes on weather dataset and predict Play for: Outlook=Rainy, Temperature=Cool, Humidity=High, Wind=Yes.</div><div class="qm">~18 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <h4>Part 1 — Assumption of Naive Bayes</h4>
+    <div class="cl cd"><strong>Conditional Independence Assumption:</strong> All features are mutually conditionally independent given the class label. P(x₁,x₂,...,xₙ|C) = P(x₁|C)×P(x₂|C)×...×P(xₙ|C). This is "naive" because features are rarely independent in reality.</div>
+    <h4>Part 2 — Advantages of the Assumption</h4>
+    <ul>
+      <li><strong>Computationally efficient:</strong> Only need to compute P(xᵢ|C) for each feature individually — no joint distributions needed</li>
+      <li><strong>Works well with small data:</strong> Fewer parameters to estimate reduces need for large datasets</li>
+      <li><strong>Fast training and prediction</strong></li>
+      <li><strong>Handles high-dimensional data well</strong> (e.g., text classification)</li>
+      <li><strong>Despite being "naive," performs surprisingly well</strong> in practice</li>
+    </ul>
+    <h4>Part 3 — Training Naive Bayes on Weather Dataset</h4>
+    <table class="dt">
+      <tr><th>#</th><th>Outlook</th><th>Temp</th><th>Humidity</th><th>Wind</th><th>Play</th></tr>
+      <tr><td>1</td><td>Rainy</td><td>Hot</td><td>High</td><td>No</td><td class="r">No</td></tr>
+      <tr><td>2</td><td>Rainy</td><td>Hot</td><td>High</td><td>Yes</td><td class="r">No</td></tr>
+      <tr><td>3</td><td>Overcast</td><td>Hot</td><td>Normal</td><td>No</td><td class="g">Yes</td></tr>
+      <tr><td>4</td><td>Sunny</td><td>Mild</td><td>Normal</td><td>No</td><td class="g">Yes</td></tr>
+      <tr><td>5</td><td>Sunny</td><td>Cool</td><td>Normal</td><td>No</td><td class="g">Yes</td></tr>
+      <tr><td>6</td><td>Sunny</td><td>Cool</td><td>Normal</td><td>Yes</td><td class="r">No</td></tr>
+      <tr><td>7</td><td>Overcast</td><td>Cool</td><td>High</td><td>Yes</td><td class="g">Yes</td></tr>
+      <tr><td>8</td><td>Rainy</td><td>Mild</td><td>High</td><td>No</td><td class="r">No</td></tr>
+      <tr><td>9</td><td>Rainy</td><td>Cool</td><td>Normal</td><td>No</td><td class="g">Yes</td></tr>
+      <tr><td>10</td><td>Sunny</td><td>Mild</td><td>Normal</td><td>No</td><td class="g">Yes</td></tr>
+    </table>
+    <div class="num">
+      <div class="nt">🔢 Prior & Conditional Probabilities</div>
+      <div class="st"><div class="sn">1</div><div class="sc"><strong>Prior Probabilities:</strong><br>Play=Yes: rows 3,4,5,7,9,10 → 6 records | P(Yes) = 6/10 = <span class="y">0.6</span><br>Play=No: rows 1,2,6,8 → 4 records | P(No) = 4/10 = <span class="y">0.4</span></div></div>
+      <div class="st"><div class="sn">2</div><div class="sc"><strong>Conditional Probabilities for YES class (6 records):</strong><br>
+        <table class="dt" style="margin-top:6px;">
+          <tr><th>Feature</th><th>Value</th><th>Count in Yes</th><th>P(value|Yes)</th></tr>
+          <tr><td>Outlook</td><td>Rainy</td><td>Row 9 → 1</td><td>1/6 = 0.167</td></tr>
+          <tr><td>Temperature</td><td>Cool</td><td>Rows 5,7,9 → 3</td><td>3/6 = 0.5</td></tr>
+          <tr><td>Humidity</td><td>High</td><td>Row 7 → 1</td><td>1/6 = 0.167</td></tr>
+          <tr><td>Wind</td><td>Yes</td><td>Row 7 → 1</td><td>1/6 = 0.167</td></tr>
+        </table>
+      </div></div>
+      <div class="st"><div class="sn">3</div><div class="sc"><strong>Conditional Probabilities for NO class (4 records):</strong><br>
+        <table class="dt" style="margin-top:6px;">
+          <tr><th>Feature</th><th>Value</th><th>Count in No</th><th>P(value|No)</th></tr>
+          <tr><td>Outlook</td><td>Rainy</td><td>Rows 1,2,8 → 3</td><td>3/4 = 0.75</td></tr>
+          <tr><td>Temperature</td><td>Cool</td><td>Row 6 → 1</td><td>1/4 = 0.25</td></tr>
+          <tr><td>Humidity</td><td>High</td><td>Rows 1,2,8 → 3</td><td>3/4 = 0.75</td></tr>
+          <tr><td>Wind</td><td>Yes</td><td>Rows 2,6 → 2</td><td>2/4 = 0.5</td></tr>
+        </table>
+      </div></div>
+      <div class="st"><div class="sn">4</div><div class="sc"><strong>Compute Posterior for X = (Rainy, Cool, High, Yes):</strong><br><br>
+        P(Yes|X) ∝ P(Yes)×P(R|Yes)×P(C|Yes)×P(H|Yes)×P(Y|Yes)<br>
+        = 0.6 × (1/6) × (3/6) × (1/6) × (1/6)<br>
+        = 0.6 × 0.167 × 0.5 × 0.167 × 0.167<br>
+        = 0.6 × 0.00232 = <span class="g">0.001392</span><br><br>
+        P(No|X) ∝ P(No)×P(R|No)×P(C|No)×P(H|No)×P(Y|No)<br>
+        = 0.4 × (3/4) × (1/4) × (3/4) × (2/4)<br>
+        = 0.4 × 0.75 × 0.25 × 0.75 × 0.5<br>
+        = 0.4 × 0.0703 = <span class="r">0.02813</span>
+      </div></div>
+      <div class="st"><div class="sn">5</div><div class="sc">
+        <strong>Compare posteriors:</strong><br>
+        P(No|X) = 0.02813 >> P(Yes|X) = 0.00139
+      </div></div>
+    </div>
+    <div class="ab"><strong>∴ Prediction: Play = NO</strong><br>The Naive Bayes classifier predicts that Play will NOT happen for (Rainy, Cool, High humidity, Wind=Yes).</div>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="qb">
+  <div class="qh">
+    <span class="qn" style="background:rgba(124,106,255,0.15);color:var(--acc);">Q 2</span>
+    <div><div class="qt">Fit a linear regression line using OLS for height-weight data. Find residual error. Predict weight for height=67.</div><div class="qm">~18 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="num">
+      <div class="nt">🔢 Least Squares Linear Regression — Height vs Weight</div>
+      <div class="st"><div class="sn">1</div><div class="sc"><strong>Build computation table (n=6):</strong>
+        <table class="dt" style="margin-top:7px;">
+          <tr><th>x (Height)</th><th>y (Weight)</th><th>x²</th><th>xy</th><th>ŷ</th><th>Residual (y−ŷ)</th></tr>
+          <tr><td>63</td><td>127</td><td>3969</td><td>8001</td><td>122.5</td><td>4.5</td></tr>
+          <tr><td>66</td><td>142</td><td>4356</td><td>9372</td><td>141.1</td><td>0.9</td></tr>
+          <tr><td>69</td><td>162</td><td>4761</td><td>11178</td><td>159.6</td><td>2.4</td></tr>
+          <tr><td>71</td><td>156</td><td>5041</td><td>11076</td><td>171.9</td><td>−15.9</td></tr>
+          <tr><td>71</td><td>169</td><td>5041</td><td>11999</td><td>171.9</td><td>−2.9</td></tr>
+          <tr><td>75</td><td>208</td><td>5625</td><td>15600</td><td>196.7</td><td>11.3</td></tr>
+          <tr class="hl"><td><strong>Σ=415</strong></td><td><strong>Σ=964</strong></td><td><strong>Σ=28793</strong></td><td><strong>Σ=67226</strong></td><td></td><td></td></tr>
+        </table>
+      </div></div>
+      <div class="st"><div class="sn">2</div><div class="sc"><strong>Calculate β₁ (slope):</strong><br>
+        β₁ = (nΣxy − ΣxΣy) / (nΣx² − (Σx)²)<br>
+        = (6×67226 − 415×964) / (6×28793 − 415²)<br>
+        = (403356 − 400060) / (172758 − 172225)<br>
+        = 3296 / 533 = <span class="y">6.183</span>
+      </div></div>
+      <div class="st"><div class="sn">3</div><div class="sc"><strong>Calculate β₀ (intercept):</strong><br>
+        x̄ = 415/6 = 69.17 &nbsp;&nbsp; ȳ = 964/6 = 160.67<br>
+        β₀ = ȳ − β₁x̄ = 160.67 − 6.183×69.17 = 160.67 − 427.77 = <span class="y">−267.1</span>
+      </div></div>
+      <div class="st"><div class="sn">4</div><div class="sc"><strong>Regression Line:</strong><br><code>ŷ = −267.1 + 6.183x</code></div></div>
+      <div class="st"><div class="sn">5</div><div class="sc"><strong>Residual errors (y − ŷ) for each point:</strong><br>
+        x=63: ŷ=−267.1+6.183×63=122.5, residual=127−122.5=<span class="g">+4.5</span><br>
+        x=66: ŷ=−267.1+6.183×66=141.1, residual=142−141.1=<span class="g">+0.9</span><br>
+        x=69: ŷ=−267.1+6.183×69=159.6, residual=162−159.6=<span class="g">+2.4</span><br>
+        x=71: ŷ=−267.1+6.183×71=171.9, residual=156−171.9=<span class="r">−15.9</span><br>
+        x=71: ŷ=171.9, residual=169−171.9=<span class="r">−2.9</span><br>
+        x=75: ŷ=−267.1+6.183×75=196.7, residual=208−196.7=<span class="g">+11.3</span>
+      </div></div>
+      <div class="st"><div class="sn">6</div><div class="sc"><strong>Predict weight for height = 67:</strong><br>
+        ŷ = −267.1 + 6.183×67 = −267.1 + 414.3 = <span class="fa">147.2 kg</span>
+      </div></div>
+    </div>
+    <div class="ab"><strong>Regression Line: ŷ = −267.1 + 6.183x</strong><br><strong>Predicted weight for height 67 = 147.2 kg</strong><br>Note: Row x=71 has highest residual (−15.9) — this point deviates most from the fitted line.</div>
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="qb">
+  <div class="qh">
+    <span class="qn" style="background:rgba(124,106,255,0.15);color:var(--acc);">Q 3</span>
+    <div><div class="qt">Multivariate linear regression with gradient descent. β₀=β₁=β₂=1, α=0.10. Find J(β), update coefficients, find new J(β).</div><div class="qm">~18 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="num">
+      <div class="nt">🔢 Gradient Descent — Full Step-by-Step</div>
+      <div class="st"><div class="sn">1</div><div class="sc"><strong>Model: ŷ = β₀ + β₁X₁ + β₂X₂ &nbsp;|&nbsp; Initial: β₀=1, β₁=1, β₂=1</strong><br>
+        <table class="dt" style="margin-top:7px;">
+          <tr><th>X1</th><th>X2</th><th>Y</th><th>ŷ=1+X1+X2</th><th>(ŷ−y)</th><th>(ŷ−y)²</th></tr>
+          <tr><td>0</td><td>1</td><td>4</td><td>1+0+1=2</td><td>−2</td><td>4</td></tr>
+          <tr><td>1</td><td>2</td><td>7</td><td>1+1+2=4</td><td>−3</td><td>9</td></tr>
+          <tr><td>2</td><td>2</td><td>8</td><td>1+2+2=5</td><td>−3</td><td>9</td></tr>
+          <tr><td>3</td><td>1</td><td>7</td><td>1+3+1=5</td><td>−2</td><td>4</td></tr>
+          <tr><td>2</td><td>1</td><td>6</td><td>1+2+1=4</td><td>−2</td><td>4</td></tr>
+          <tr class="hl"><td colspan="5"><strong>Sum of squared errors =</strong></td><td><strong>30</strong></td></tr>
+        </table>
+      </div></div>
+      <div class="st"><div class="sn">2</div><div class="sc"><strong>Initial Cost J(β) = (1/2n) × Σ(ŷ−y)² = (1/10) × 30 = <span class="y">3.0</span></strong></div></div>
+      <div class="st"><div class="sn">3</div><div class="sc"><strong>Compute gradients (∂J/∂β):</strong><br>
+        ∂J/∂β₀ = (1/n)×Σ(ŷ−y) = (1/5)×(−2−3−3−2−2) = −12/5 = <span class="y">−2.4</span><br><br>
+        ∂J/∂β₁ = (1/n)×Σ(ŷ−y)×X1:<br>
+        = (1/5)×[(−2×0)+(−3×1)+(−3×2)+(−2×3)+(−2×2)]<br>
+        = (1/5)×[0−3−6−6−4] = −19/5 = <span class="y">−3.8</span><br><br>
+        ∂J/∂β₂ = (1/n)×Σ(ŷ−y)×X2:<br>
+        = (1/5)×[(−2×1)+(−3×2)+(−3×2)+(−2×1)+(−2×1)]<br>
+        = (1/5)×[−2−6−6−2−2] = −18/5 = <span class="y">−3.6</span>
+      </div></div>
+      <div class="st"><div class="sn">4</div><div class="sc"><strong>Update coefficients (α=0.10):</strong><br>
+        New β₀ = 1 − 0.10×(−2.4) = 1 + 0.24 = <span class="g">1.24</span><br>
+        New β₁ = 1 − 0.10×(−3.8) = 1 + 0.38 = <span class="g">1.38</span><br>
+        New β₂ = 1 − 0.10×(−3.6) = 1 + 0.36 = <span class="g">1.36</span>
+      </div></div>
+      <div class="st"><div class="sn">5</div><div class="sc"><strong>Compute new ŷ with updated coefficients:</strong>
+        <table class="dt" style="margin-top:7px;">
+          <tr><th>X1</th><th>X2</th><th>Y</th><th>New ŷ=1.24+1.38X1+1.36X2</th><th>(ŷ−y)</th><th>(ŷ−y)²</th></tr>
+          <tr><td>0</td><td>1</td><td>4</td><td>1.24+0+1.36=2.60</td><td>−1.40</td><td>1.96</td></tr>
+          <tr><td>1</td><td>2</td><td>7</td><td>1.24+1.38+2.72=5.34</td><td>−1.66</td><td>2.76</td></tr>
+          <tr><td>2</td><td>2</td><td>8</td><td>1.24+2.76+2.72=6.72</td><td>−1.28</td><td>1.64</td></tr>
+          <tr><td>3</td><td>1</td><td>7</td><td>1.24+4.14+1.36=6.74</td><td>−0.26</td><td>0.07</td></tr>
+          <tr><td>2</td><td>1</td><td>6</td><td>1.24+2.76+1.36=5.36</td><td>−0.64</td><td>0.41</td></tr>
+          <tr class="hl"><td colspan="5"><strong>New sum of squared errors =</strong></td><td><strong>6.84</strong></td></tr>
+        </table>
+      </div></div>
+      <div class="st"><div class="sn">6</div><div class="sc"><strong>New Cost J(β) = (1/10)×6.84 = <span class="fa">0.684</span></strong><br>Cost reduced from 3.0 → 0.684 after just one iteration ✓</div></div>
+    </div>
+    <div class="ab"><strong>Initial J(β) = 3.0</strong><br><strong>Updated: β₀=1.24, β₁=1.38, β₂=1.36</strong><br><strong>New J(β) = 0.684</strong> — Cost reduced by 77%!</div>
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="qb">
+  <div class="qh">
+    <span class="qn" style="background:rgba(124,106,255,0.15);color:var(--acc);">Q 4</span>
+    <div><div class="qt">What is regularization? Effect of λ=0 and λ→large. Diagram: High bias/low variance, Low bias/high variance, Low bias/low variance.</div><div class="qm">~18 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <h4>Regularization</h4>
+    <div class="cl cd"><strong>Definition:</strong> Regularization is a technique to prevent overfitting by adding a <strong>penalty term</strong> to the cost function that discourages large model coefficients, thereby reducing model complexity and improving generalization.</div>
+    <div class="fm">
+      <div class="fl"><span>Ridge (L2):</span>  J = MSE + λ·Σβᵢ²   — penalty = sum of squared coefficients</div>
+      <div class="fl"><span>Lasso (L1):</span>  J = MSE + λ·Σ|βᵢ|  — penalty = sum of absolute coefficients</div>
+    </div>
+    <h4>Effect of λ</h4>
+    <div class="cg">
+      <div class="cc"><h5 style="color:var(--grn);">(a) λ = 0 — No Regularization</h5><ul>
+        <li>Penalty term = 0; cost function = plain MSE</li>
+        <li>Coefficients are free to take any value</li>
+        <li>Model may overfit, especially on small datasets</li>
+        <li>Equivalent to ordinary linear regression</li>
+      </ul></div>
+      <div class="cc"><h5 style="color:var(--red);">(b) λ → Very Large</h5><ul>
+        <li>Penalty term dominates; all coefficients forced toward 0</li>
+        <li>Model becomes too simple — underfitting</li>
+        <li>High bias, low variance</li>
+        <li>Model essentially predicts the mean for all inputs</li>
+      </ul></div>
+    </div>
+    <div class="cl ck">Best λ is found via cross-validation — balances fitting data vs. keeping coefficients small.</div>
+    <h4>Bias-Variance Diagrams</h4>
+    <div class="dg">
+      <svg viewBox="0 0 700 230" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="700" height="230" fill="#10121b" rx="8"/>
+        <!-- Labels -->
+        <text x="116" y="16" text-anchor="middle" fill="#ff6b6b" font-family="Nunito" font-size="10" font-weight="800">HIGH BIAS, LOW VARIANCE</text>
+        <text x="116" y="29" text-anchor="middle" fill="#7a7f9a" font-family="Nunito" font-size="8">(Underfitting)</text>
+        <text x="350" y="16" text-anchor="middle" fill="#f9ca24" font-family="Nunito" font-size="10" font-weight="800">LOW BIAS, HIGH VARIANCE</text>
+        <text x="350" y="29" text-anchor="middle" fill="#7a7f9a" font-family="Nunito" font-size="8">(Overfitting)</text>
+        <text x="580" y="16" text-anchor="middle" fill="#3de87b" font-family="Nunito" font-size="10" font-weight="800">LOW BIAS, LOW VARIANCE</text>
+        <text x="580" y="29" text-anchor="middle" fill="#7a7f9a" font-family="Nunito" font-size="8">(Ideal / Good Fit)</text>
+        <!-- Dividers -->
+        <line x1="233" y1="8" x2="233" y2="215" stroke="#272b40" stroke-width="1"/>
+        <line x1="466" y1="8" x2="466" y2="215" stroke="#272b40" stroke-width="1"/>
+        <!-- ===== UNDERFITTING ===== -->
+        <circle cx="50" cy="150" r="5" fill="#9499b7"/><circle cx="75" cy="125" r="5" fill="#9499b7"/><circle cx="100" cy="110" r="5" fill="#9499b7"/>
+        <circle cx="125" cy="90" r="5" fill="#9499b7"/><circle cx="150" cy="115" r="5" fill="#9499b7"/><circle cx="180" cy="85" r="5" fill="#9499b7"/>
+        <!-- Simple line - underfitting -->
+        <line x1="40" y1="155" x2="190" y2="80" stroke="#ff6b6b" stroke-width="2.5"/>
+        <text x="116" y="180" text-anchor="middle" fill="#ff6b6b" font-family="Nunito" font-size="8.5">Too simple — cannot fit data</text>
+        <text x="116" y="193" text-anchor="middle" fill="#7a7f9a" font-family="Nunito" font-size="8">High Train Error + High Test Error</text>
+        <text x="116" y="205" text-anchor="middle" fill="#7a7f9a" font-family="Nunito" font-size="8">High Bias, Low Variance</text>
+        <!-- ===== OVERFITTING ===== -->
+        <circle cx="260" cy="155" r="5" fill="#9499b7"/><circle cx="285" cy="125" r="5" fill="#9499b7"/><circle cx="310" cy="110" r="5" fill="#9499b7"/>
+        <circle cx="335" cy="90" r="5" fill="#9499b7"/><circle cx="360" cy="115" r="5" fill="#9499b7"/><circle cx="390" cy="85" r="5" fill="#9499b7"/>
+        <!-- Wiggly overfitted curve -->
+        <path d="M 255 160 C 268 140 272 155 285 125 S 300 100 310 110 S 325 75 335 90 S 350 128 360 115 S 378 75 392 85" fill="none" stroke="#f9ca24" stroke-width="2.5"/>
+        <text x="350" y="180" text-anchor="middle" fill="#f9ca24" font-family="Nunito" font-size="8.5">Too complex — fits noise</text>
+        <text x="350" y="193" text-anchor="middle" fill="#7a7f9a" font-family="Nunito" font-size="8">Low Train Error + High Test Error</text>
+        <text x="350" y="205" text-anchor="middle" fill="#7a7f9a" font-family="Nunito" font-size="8">Low Bias, High Variance</text>
+        <!-- ===== GOOD FIT ===== -->
+        <circle cx="490" cy="155" r="5" fill="#9499b7"/><circle cx="515" cy="125" r="5" fill="#9499b7"/><circle cx="540" cy="110" r="5" fill="#9499b7"/>
+        <circle cx="565" cy="90" r="5" fill="#9499b7"/><circle cx="590" cy="115" r="5" fill="#9499b7"/><circle cx="620" cy="85" r="5" fill="#9499b7"/>
+        <!-- Smooth good fit curve -->
+        <path d="M 484 162 Q 535 88 628 82" fill="none" stroke="#3de87b" stroke-width="2.5"/>
+        <text x="580" y="180" text-anchor="middle" fill="#3de87b" font-family="Nunito" font-size="8.5">Captures true pattern</text>
+        <text x="580" y="193" text-anchor="middle" fill="#7a7f9a" font-family="Nunito" font-size="8">Low Train Error + Low Test Error</text>
+        <text x="580" y="205" text-anchor="middle" fill="#7a7f9a" font-family="Nunito" font-size="8">Low Bias, Low Variance</text>
+      </svg>
+    </div>
+    <div class="ab"><strong>Summary:</strong> High bias/low variance = underfitting (too simple). Low bias/high variance = overfitting (too complex). Low bias/low variance = ideal model. Regularization helps move from overfitting toward the ideal by penalizing complexity.</div>
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="qb">
+  <div class="qh">
+    <span class="qn" style="background:rgba(124,106,255,0.15);color:var(--acc);">Q 5</span>
+    <div><div class="qt">Cost function of logistic regression. Why not MSE? Predict probability of death for given patient (BP=120, then BP=180).</div><div class="qm">~18 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <h4>Cost Function for Logistic Regression</h4>
+    <div class="fm">
+      <div class="fl"><span>Log Loss (Binary Cross-Entropy):</span></div>
+      <div class="fl">J(β) = <em>-(1/n) · Σ [ yᵢ·log(ŷᵢ) + (1-yᵢ)·log(1-ŷᵢ) ]</em></div>
+    </div>
+    <h4>Why MSE is NOT Suitable for Logistic Regression</h4>
+    <ul>
+      <li>The sigmoid output σ(z) is non-linear — when combined with MSE, the cost surface becomes <strong>non-convex</strong> with multiple local minima</li>
+      <li>Gradient descent cannot reliably find the global minimum in a non-convex landscape</li>
+      <li><strong>Log loss is convex</strong> — guarantees gradient descent finds the global minimum</li>
+      <li>When y=1 and ŷ→0 (wrong prediction), −log(ŷ)→∞ (very high penalty). When ŷ→1 (correct), −log(ŷ)→0 (low cost). This behaviour is appropriate for probability outputs</li>
+    </ul>
+    <div class="num">
+      <div class="nt">🔢 Logistic Regression Numerical — Probability of Death</div>
+      <p style="font-size:0.87rem;">Given model: z = β₀ + β₁×BP + β₂×Weight + β₃×Cholesterol + β₄×Glucose + β₅×Smoking + β₆×Age</p>
+      <p style="font-size:0.87rem;">Patient: Age=50, Weight=100kg, Cholesterol=250, Glucose=100, Smoking=10 cig/day</p>
+      <div class="st"><div class="sn">1</div><div class="sc"><strong>Case 1 — BP = 120 mmHg:</strong><br>
+        z = −15.3 + (0.099)(120) + (−0.006)(100) + (0.0056)(250) + (0.0066)(100) + (0.0069)(10) + (0.0686)(50)<br>
+        = −15.3 + 11.88 − 0.6 + 1.4 + 0.66 + 0.069 + 3.43<br>
+        = −15.3 + 16.839 = <span class="y">+1.539</span>
+      </div></div>
+      <div class="st"><div class="sn">2</div><div class="sc"><strong>Apply Sigmoid for BP=120:</strong><br>
+        P = σ(1.539) = 1/(1 + e^(−1.539))<br>
+        e^(−1.539) ≈ 0.2146<br>
+        P = 1/(1 + 0.2146) = 1/1.2146 = <span class="g">0.823 = 82.3%</span>
+      </div></div>
+      <div class="st"><div class="sn">3</div><div class="sc"><strong>Case 2 — BP = 180 mmHg (other conditions same):</strong><br>
+        Additional BP contribution = 0.099×(180−120) = 0.099×60 = 5.94<br>
+        New z = 1.539 + 5.94 = <span class="y">7.479</span>
+      </div></div>
+      <div class="st"><div class="sn">4</div><div class="sc"><strong>Apply Sigmoid for BP=180:</strong><br>
+        P = σ(7.479) = 1/(1 + e^(−7.479))<br>
+        e^(−7.479) ≈ 0.000565<br>
+        P = 1/(1 + 0.000565) ≈ <span class="r">0.9994 = 99.94%</span>
+      </div></div>
+    </div>
+    <div class="ab"><strong>BP=120: P(death) = 82.3%</strong><br><strong>BP=180: P(death) = 99.94%</strong><br>Raising blood pressure from 120 to 180 mmHg dramatically increases death probability from 82% to nearly 100%. This shows how sensitive the logistic regression model is to blood pressure.</div>
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="qb">
+  <div class="qh">
+    <span class="qn" style="background:rgba(124,106,255,0.15);color:var(--acc);">Q 6</span>
+    <div><div class="qt">Design neural network for Boolean AND. Show with diagram that single perceptron cannot model non-linear relationships.</div><div class="qm">~18 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <h4>Part 1 — Neural Network for AND Gate</h4>
+    <p>AND truth table: (0,0)→0, (0,1)→0, (1,0)→0, (1,1)→1. AND is linearly separable, so a single perceptron can solve it.</p>
+    <p><strong>Chosen weights:</strong> w₁=1, w₂=1, bias b=−1.5, threshold=0 (output 1 if z≥0)</p>
+    <div class="dg">
+      <svg viewBox="0 0 520 170" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="520" height="170" fill="#10121b" rx="8"/>
+        <circle cx="80" cy="60" r="26" fill="none" stroke="#7c6aff" stroke-width="2"/>
+        <text x="80" y="64" text-anchor="middle" fill="#7c6aff" font-family="Nunito" font-size="12" font-weight="700">x₁</text>
+        <circle cx="80" cy="130" r="26" fill="none" stroke="#7c6aff" stroke-width="2"/>
+        <text x="80" y="134" text-anchor="middle" fill="#7c6aff" font-family="Nunito" font-size="12" font-weight="700">x₂</text>
+        <circle cx="80" cy="15" r="14" fill="none" stroke="#f9ca24" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="80" y="19" text-anchor="middle" fill="#f9ca24" font-family="Nunito" font-size="8" font-weight="700">b=−1.5</text>
+        <line x1="106" y1="60" x2="248" y2="95" stroke="#9499b7" stroke-width="1.5"/>
+        <line x1="106" y1="130" x2="248" y2="103" stroke="#9499b7" stroke-width="1.5"/>
+        <line x1="94" y1="15" x2="248" y2="95" stroke="#f9ca24" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <text x="174" y="70" fill="#3de87b" font-family="Nunito" font-size="10" font-weight="700">w₁=1</text>
+        <text x="174" y="130" fill="#3de87b" font-family="Nunito" font-size="10" font-weight="700">w₂=1</text>
+        <circle cx="290" cy="98" r="38" fill="#1e2130" stroke="#3de87b" stroke-width="2"/>
+        <text x="290" y="93" text-anchor="middle" fill="#3de87b" font-family="Nunito" font-size="9" font-weight="700">Σ weights</text>
+        <text x="290" y="107" text-anchor="middle" fill="#3de87b" font-family="Nunito" font-size="9" font-weight="700">Step fn</text>
+        <line x1="328" y1="98" x2="400" y2="98" stroke="#9499b7" stroke-width="1.5"/>
+        <polygon points="400,98 392,93 392,103" fill="#9499b7"/>
+        <circle cx="430" cy="98" r="26" fill="none" stroke="#ff6b6b" stroke-width="2"/>
+        <text x="430" y="102" text-anchor="middle" fill="#ff6b6b" font-family="Nunito" font-size="12" font-weight="700">y</text>
+        <text x="290" y="148" text-anchor="middle" fill="#7a7f9a" font-family="Nunito" font-size="8">z=x₁+x₂−1.5 | y=1 if z≥0</text>
+      </svg>
+    </div>
+    <table class="dt" style="max-width:350px;">
+      <tr><th>x₁</th><th>x₂</th><th>z=x₁+x₂−1.5</th><th>Output</th><th>AND ✓</th></tr>
+      <tr><td>0</td><td>0</td><td>−1.5</td><td class="r">0</td><td>0 ✓</td></tr>
+      <tr><td>0</td><td>1</td><td>−0.5</td><td class="r">0</td><td>0 ✓</td></tr>
+      <tr><td>1</td><td>0</td><td>−0.5</td><td class="r">0</td><td>0 ✓</td></tr>
+      <tr><td>1</td><td>1</td><td>+0.5</td><td class="g">1</td><td>1 ✓</td></tr>
+    </table>
+    <div class="ab"><strong>All AND outputs correct ✓ — Perceptron successfully implements AND gate.</strong></div>
+
+    <h4>Part 2 — Why Single Perceptron Cannot Model Non-Linear Relationships (e.g., XOR)</h4>
+    <div class="cl cd"><strong>Core reason:</strong> A single perceptron creates only a <strong>linear decision boundary</strong> (a straight line in 2D space). Non-linear problems like XOR cannot be separated by any single straight line.</div>
+    <p>XOR truth table: (0,0)→0, (0,1)→1, (1,0)→1, (1,1)→0</p>
+    <div class="dg">
+      <svg viewBox="0 0 560 195" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="560" height="195" fill="#10121b" rx="8"/>
+        <!-- AND - Linearly Separable -->
+        <text x="100" y="14" text-anchor="middle" fill="#3de87b" font-family="Nunito" font-size="10" font-weight="700">AND — Linearly Separable ✓</text>
+        <line x1="30" y1="175" x2="200" y2="175" stroke="#272b40" stroke-width="1"/>
+        <line x1="30" y1="175" x2="30" y2="25" stroke="#272b40" stroke-width="1"/>
+        <text x="25" y="180" fill="#7a7f9a" font-family="Nunito" font-size="8">0</text>
+        <text x="105" y="188" fill="#7a7f9a" font-family="Nunito" font-size="8">x₁</text>
+        <text x="17" y="105" fill="#7a7f9a" font-family="Nunito" font-size="8">x₂</text>
+        <!-- AND Points: (0,0)=0,(0,1)=0,(1,0)=0,(1,1)=1 -->
+        <circle cx="55" cy="155" r="8" fill="none" stroke="#ff6b6b" stroke-width="2"/><text x="55" y="159" text-anchor="middle" fill="#ff6b6b" font-family="Nunito" font-size="9">0</text>
+        <circle cx="55" cy="80" r="8" fill="none" stroke="#ff6b6b" stroke-width="2"/><text x="55" y="84" text-anchor="middle" fill="#ff6b6b" font-family="Nunito" font-size="9">0</text>
+        <circle cx="140" cy="155" r="8" fill="none" stroke="#ff6b6b" stroke-width="2"/><text x="140" y="159" text-anchor="middle" fill="#ff6b6b" font-family="Nunito" font-size="9">0</text>
+        <circle cx="140" cy="80" r="8" fill="#3de87b" opacity="0.8"/><text x="140" y="84" text-anchor="middle" fill="#0d0f18" font-family="Nunito" font-size="9">1</text>
+        <!-- Separator line - one line works -->
+        <line x1="80" y1="170" x2="190" y2="45" stroke="#3de87b" stroke-width="2"/>
+        <text x="100" y="182" text-anchor="middle" fill="#3de87b" font-family="Nunito" font-size="8">One line separates!</text>
+        <!-- Divider -->
+        <line x1="270" y1="10" x2="270" y2="190" stroke="#272b40" stroke-width="1"/>
+        <!-- XOR - NOT Linearly Separable -->
+        <text x="415" y="14" text-anchor="middle" fill="#ff6b6b" font-family="Nunito" font-size="10" font-weight="700">XOR — NOT Linearly Separable ✗</text>
+        <line x1="300" y1="175" x2="540" y2="175" stroke="#272b40" stroke-width="1"/>
+        <line x1="300" y1="175" x2="300" y2="25" stroke="#272b40" stroke-width="1"/>
+        <!-- XOR Points: (0,0)=0,(0,1)=1,(1,0)=1,(1,1)=0 -->
+        <circle cx="325" cy="155" r="8" fill="none" stroke="#ff6b6b" stroke-width="2"/><text x="325" y="159" text-anchor="middle" fill="#ff6b6b" font-family="Nunito" font-size="9">0</text>
+        <circle cx="325" cy="80" r="8" fill="#3de87b" opacity="0.8"/><text x="325" y="84" text-anchor="middle" fill="#0d0f18" font-family="Nunito" font-size="9">1</text>
+        <circle cx="430" cy="155" r="8" fill="#3de87b" opacity="0.8"/><text x="430" y="159" text-anchor="middle" fill="#0d0f18" font-family="Nunito" font-size="9">1</text>
+        <circle cx="430" cy="80" r="8" fill="none" stroke="#ff6b6b" stroke-width="2"/><text x="430" y="84" text-anchor="middle" fill="#ff6b6b" font-family="Nunito" font-size="9">0</text>
+        <!-- Show no line works -->
+        <line x1="310" y1="40" x2="520" y2="170" stroke="#f9ca24" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.5"/>
+        <line x1="310" y1="170" x2="520" y2="40" stroke="#7c6aff" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.5"/>
+        <text x="415" y="182" text-anchor="middle" fill="#ff6b6b" font-family="Nunito" font-size="8">No single line can separate!</text>
+      </svg>
+    </div>
+    <div class="cl ct"><strong>Solution:</strong> Use a <strong>Multi-Layer Perceptron (MLP)</strong> with at least one hidden layer. The hidden layer creates intermediate representations that make XOR linearly separable in a transformed space. MLP can model any non-linear decision boundary.</div>
+  </div>
+</div>
+
+<!-- ======= PAPER 2: Assignment-4 (2336) ======= -->
+<div class="ph" style="margin-top:44px;background:linear-gradient(135deg,rgba(56,249,215,0.08),rgba(56,249,215,0.02));border-color:rgba(56,249,215,0.3);">
+  <h2>📄 Paper — Assignment 4 (QP No. 2336)</h2>
+  <p>Machine Learning | B.A. (Prog.) | Sem V | Max Marks: 90 | Section A compulsory + 4 from B</p>
+</div>
+<div class="qlabel">Section A — Compulsory</div>
+
+<!-- Q1a -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 1(a)</span>
+    <div><div class="qt">Explain the difference between unsupervised and supervised ML. Provide a real-world example for each.</div><div class="qm">5 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <table class="dt">
+      <tr><th>Aspect</th><th style="color:var(--acc);">Supervised Learning</th><th style="color:var(--grn);">Unsupervised Learning</th></tr>
+      <tr><td>Training Data</td><td>Labelled (input + correct output)</td><td>Unlabelled (only input)</td></tr>
+      <tr><td>Goal</td><td>Learn mapping: input → output</td><td>Discover hidden patterns/structure</td></tr>
+      <tr><td>Output</td><td>Predicted label or continuous value</td><td>Clusters or reduced representation</td></tr>
+      <tr><td>Feedback</td><td>Direct — model knows correct answer</td><td>No feedback — self-organizing</td></tr>
+      <tr><td>Algorithms</td><td>Linear Regression, SVM, KNN, Decision Trees</td><td>K-Means, PCA, Hierarchical Clustering</td></tr>
+      <tr><td>Real-World Example</td><td><strong>Email Spam Filter</strong> — trained on emails labelled spam/not-spam, classifies new emails automatically</td><td><strong>Customer Segmentation</strong> — groups customers by purchase behaviour without predefined groups</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Q1b SKIPPED -->
+<div class="skipped">⛔ <div><strong>Q 1(b) — SKIPPED: k-fold cross-validation</strong> — Cross-validation is NOT listed in your current DSC17/GE7c syllabus units. Skipped.</div></div>
+
+<!-- Q1c -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 1(c)</span>
+    <div><div class="qt">500 individuals: 400 healthy, 100 sick. Sick: 70 positive, 30 negative. Healthy: 25 positive, 375 negative. Build confusion matrix. Calculate TPR, Specificity, Accuracy.</div><div class="qm">5 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="num">
+      <div class="nt">🔢 Confusion Matrix + Metrics</div>
+      <div class="st"><div class="sn">1</div><div class="sc"><strong>Identify TP, FN, FP, TN:</strong><br>
+        TP = 70 (sick → tested positive — correctly found)<br>
+        FN = 30 (sick → tested negative — missed!)<br>
+        FP = 25 (healthy → tested positive — false alarm)<br>
+        TN = 375 (healthy → tested negative — correctly cleared)<br>
+        Total = 70+30+25+375 = 500 ✓
+      </div></div>
+      <div class="st"><div class="sn">2</div><div class="sc"><strong>Confusion Matrix:</strong>
+        <table class="dt" style="max-width:370px;margin-top:7px;">
+          <tr><th></th><th>Actual SICK</th><th>Actual HEALTHY</th></tr>
+          <tr><td><strong>Test POSITIVE</strong></td><td class="g">TP = 70</td><td class="y">FP = 25</td></tr>
+          <tr><td><strong>Test NEGATIVE</strong></td><td class="r">FN = 30</td><td class="g">TN = 375</td></tr>
+        </table>
+      </div></div>
+      <div class="st"><div class="sn">3</div><div class="sc"><strong>TPR (True Positive Rate / Recall / Sensitivity):</strong><br>
+        TPR = TP/(TP+FN) = 70/(70+30) = 70/100 = <span class="g">0.70 = 70%</span><br>
+        <em style="font-size:0.82rem;color:var(--mut);">Of all sick patients, 70% were correctly detected</em>
+      </div></div>
+      <div class="st"><div class="sn">4</div><div class="sc"><strong>Specificity (True Negative Rate):</strong><br>
+        Specificity = TN/(TN+FP) = 375/(375+25) = 375/400 = <span class="g">0.9375 = 93.75%</span><br>
+        <em style="font-size:0.82rem;color:var(--mut);">Of all healthy, 93.75% correctly cleared</em>
+      </div></div>
+      <div class="st"><div class="sn">5</div><div class="sc"><strong>Accuracy:</strong><br>
+        Accuracy = (TP+TN)/Total = (70+375)/500 = 445/500 = <span class="g">0.89 = 89%</span>
+      </div></div>
+    </div>
+    <div class="ab"><strong>TPR = 70% | Specificity = 93.75% | Accuracy = 89%</strong></div>
+  </div>
+</div>
+
+<!-- Q1d -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 1(d)</span>
+    <div><div class="qt">Construct decision trees for: (i) F(A,B) = A∧B (AND) &nbsp; (ii) G(A,B) = A∨B (OR)</div><div class="qm">5 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="cg">
+      <div class="cc">
+        <h5 style="color:var(--acc);">(i) F(A,B) = A AND B</h5>
+        <p style="font-size:0.85rem;">Truth table: (0,0)→0, (0,1)→0, (1,0)→0, (1,1)→1</p>
+        <div class="dg" style="padding:10px;">
+          <svg viewBox="0 0 200 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="150" fill="#10121b" rx="6"/>
+            <!-- Root -->
+            <rect x="65" y="8" width="70" height="26" rx="6" fill="#1e2130" stroke="#7c6aff" stroke-width="1.5"/>
+            <text x="100" y="25" text-anchor="middle" fill="#7c6aff" font-family="Nunito" font-size="10" font-weight="700">A?</text>
+            <!-- Left branch (A=0) -->
+            <line x1="70" y1="34" x2="45" y2="68" stroke="#9499b7" stroke-width="1.5"/>
+            <text x="47" y="55" fill="#7a7f9a" font-family="Nunito" font-size="8">A=0</text>
+            <rect x="20" y="68" width="50" height="22" rx="6" fill="rgba(255,107,107,0.15)" stroke="#ff6b6b" stroke-width="1.5"/>
+            <text x="45" y="82" text-anchor="middle" fill="#ff6b6b" font-family="Nunito" font-size="10" font-weight="700">0</text>
+            <!-- Right branch (A=1) -->
+            <line x1="130" y1="34" x2="155" y2="68" stroke="#9499b7" stroke-width="1.5"/>
+            <text x="147" y="55" fill="#7a7f9a" font-family="Nunito" font-size="8">A=1</text>
+            <rect x="118" y="68" width="70" height="26" rx="6" fill="#1e2130" stroke="#3de87b" stroke-width="1.5"/>
+            <text x="153" y="85" text-anchor="middle" fill="#3de87b" font-family="Nunito" font-size="10" font-weight="700">B?</text>
+            <!-- B=0 -->
+            <line x1="130" y1="94" x2="115" y2="118" stroke="#9499b7" stroke-width="1.5"/>
+            <text x="112" y="112" fill="#7a7f9a" font-family="Nunito" font-size="7">B=0</text>
+            <rect x="90" y="118" width="46" height="22" rx="6" fill="rgba(255,107,107,0.15)" stroke="#ff6b6b" stroke-width="1.5"/>
+            <text x="113" y="132" text-anchor="middle" fill="#ff6b6b" font-family="Nunito" font-size="10" font-weight="700">0</text>
+            <!-- B=1 -->
+            <line x1="176" y1="94" x2="183" y2="118" stroke="#9499b7" stroke-width="1.5"/>
+            <text x="184" y="112" fill="#7a7f9a" font-family="Nunito" font-size="7">B=1</text>
+            <rect x="158" y="118" width="36" height="22" rx="6" fill="rgba(61,232,123,0.15)" stroke="#3de87b" stroke-width="1.5"/>
+            <text x="176" y="132" text-anchor="middle" fill="#3de87b" font-family="Nunito" font-size="10" font-weight="700">1</text>
+          </svg>
+        </div>
+        <p style="font-size:0.82rem;">If A=0 → Output 0 (regardless of B). If A=1 → Check B → B=0: Output 0, B=1: Output 1.</p>
+      </div>
+      <div class="cc">
+        <h5 style="color:var(--yel);">(ii) G(A,B) = A OR B</h5>
+        <p style="font-size:0.85rem;">Truth table: (0,0)→0, (0,1)→1, (1,0)→1, (1,1)→1</p>
+        <div class="dg" style="padding:10px;">
+          <svg viewBox="0 0 200 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="150" fill="#10121b" rx="6"/>
+            <rect x="65" y="8" width="70" height="26" rx="6" fill="#1e2130" stroke="#f9ca24" stroke-width="1.5"/>
+            <text x="100" y="25" text-anchor="middle" fill="#f9ca24" font-family="Nunito" font-size="10" font-weight="700">A?</text>
+            <!-- A=1 branch -->
+            <line x1="130" y1="34" x2="155" y2="68" stroke="#9499b7" stroke-width="1.5"/>
+            <text x="147" y="55" fill="#7a7f9a" font-family="Nunito" font-size="8">A=1</text>
+            <rect x="130" y="68" width="46" height="22" rx="6" fill="rgba(61,232,123,0.15)" stroke="#3de87b" stroke-width="1.5"/>
+            <text x="153" y="82" text-anchor="middle" fill="#3de87b" font-family="Nunito" font-size="10" font-weight="700">1</text>
+            <!-- A=0 branch -->
+            <line x1="70" y1="34" x2="45" y2="68" stroke="#9499b7" stroke-width="1.5"/>
+            <text x="43" y="55" fill="#7a7f9a" font-family="Nunito" font-size="8">A=0</text>
+            <rect x="10" y="68" width="70" height="26" rx="6" fill="#1e2130" stroke="#f9ca24" stroke-width="1.5"/>
+            <text x="45" y="85" text-anchor="middle" fill="#f9ca24" font-family="Nunito" font-size="10" font-weight="700">B?</text>
+            <!-- B=0 -->
+            <line x1="18" y1="94" x2="18" y2="118" stroke="#9499b7" stroke-width="1.5"/>
+            <text x="4" y="112" fill="#7a7f9a" font-family="Nunito" font-size="7">B=0</text>
+            <rect x="0" y="118" width="36" height="22" rx="6" fill="rgba(255,107,107,0.15)" stroke="#ff6b6b" stroke-width="1.5"/>
+            <text x="18" y="132" text-anchor="middle" fill="#ff6b6b" font-family="Nunito" font-size="10" font-weight="700">0</text>
+            <!-- B=1 -->
+            <line x1="72" y1="94" x2="72" y2="118" stroke="#9499b7" stroke-width="1.5"/>
+            <text x="73" y="112" fill="#7a7f9a" font-family="Nunito" font-size="7">B=1</text>
+            <rect x="48" y="118" width="46" height="22" rx="6" fill="rgba(61,232,123,0.15)" stroke="#3de87b" stroke-width="1.5"/>
+            <text x="71" y="132" text-anchor="middle" fill="#3de87b" font-family="Nunito" font-size="10" font-weight="700">1</text>
+          </svg>
+        </div>
+        <p style="font-size:0.82rem;">If A=1 → Output 1 (regardless of B). If A=0 → Check B → B=0: Output 0, B=1: Output 1.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q1e -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 1(e)</span>
+    <div><div class="qt">Apply KNN (K=3, Euclidean distance) to predict class for X: Feature A=3, B=6.</div><div class="qm">5 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="num">
+      <div class="nt">🔢 KNN — K=3, Predict X(A=3, B=6)</div>
+      <div class="st"><div class="sn">1</div><div class="sc"><strong>Dataset and Euclidean distances from (3,6):</strong>
+        <table class="dt" style="margin-top:7px;">
+          <tr><th>Feature A</th><th>Feature B</th><th>Class</th><th>d = √[(3−A)²+(6−B)²]</th></tr>
+          <tr><td>5</td><td>8</td><td class="r">Negative</td><td>√[(3−5)²+(6−8)²]=√[4+4]=√8=<strong>2.83</strong></td></tr>
+          <tr><td>6</td><td>5</td><td class="r">Negative</td><td>√[(3−6)²+(6−5)²]=√[9+1]=√10=<strong>3.16</strong></td></tr>
+          <tr><td>2</td><td>3</td><td class="g">Positive</td><td>√[(3−2)²+(6−3)²]=√[1+9]=√10=<strong>3.16</strong></td></tr>
+          <tr><td>1</td><td>4</td><td class="g">Positive</td><td>√[(3−1)²+(6−4)²]=√[4+4]=√8=<strong>2.83</strong></td></tr>
+        </table>
+      </div></div>
+      <div class="st"><div class="sn">2</div><div class="sc"><strong>Sort by distance and select K=3 nearest:</strong><br>
+        🥇 (5,8) → Negative → d=2.83<br>
+        🥈 (1,4) → Positive → d=2.83<br>
+        🥉 Tie! (6,5,Negative) and (2,3,Positive) both at d=3.16<br>
+        Taking (6,5,Negative) as 3rd (first in dataset):
+      </div></div>
+      <div class="st"><div class="sn">3</div><div class="sc"><strong>Majority vote among K=3:</strong><br>
+        Negative: 2 votes (rows 1 and 3 from dataset)<br>
+        Positive: 1 vote
+      </div></div>
+    </div>
+    <div class="ab"><strong>∴ Predicted class for X(A=3, B=6) = NEGATIVE</strong><br>(Note: There is a tie at 3rd position; selecting (6,5,Negative) → Negative wins 2:1)</div>
+  </div>
+</div>
+
+<!-- Q1f -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 1(f)</span>
+    <div><div class="qt">Describe the steps followed to cluster data using K-means algorithm. What is the main drawback?</div><div class="qm">5 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <h4>K-Means Algorithm Steps</h4>
+    <ol>
+      <li><strong>Choose K</strong> — specify the number of clusters to form</li>
+      <li><strong>Initialize centroids</strong> — randomly select K data points as initial cluster centers</li>
+      <li><strong>Assignment step</strong> — assign each data point to the nearest centroid using Euclidean distance: point belongs to cluster whose centroid minimizes d(point, centroid)</li>
+      <li><strong>Update step</strong> — recalculate the centroid of each cluster as the <strong>mean</strong> of all points assigned to it: μₖ = (1/|Sₖ|)×Σx for all x in Sₖ</li>
+      <li><strong>Check convergence</strong> — if centroids haven't changed (or change is below threshold), stop. Otherwise, repeat steps 3–4.</li>
+    </ol>
+    <h4>Main Drawbacks</h4>
+    <ul>
+      <li><strong>Must specify K in advance</strong> — no automatic determination of optimal number of clusters</li>
+      <li><strong>Sensitive to initial centroid positions</strong> — different random starts may give different final clusters</li>
+      <li>Only works for <strong>spherical/convex clusters</strong> — cannot find clusters of arbitrary shapes</li>
+      <li><strong>Sensitive to outliers</strong> — extreme points can distort centroid positions</li>
+    </ul>
+  </div>
+</div>
+
+<div class="qlabel" style="margin-top:20px;">Section B</div>
+
+<!-- Q2a -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 2(a)</span>
+    <div><div class="qt">Define the Naive Bayes Classifier and its mathematical formulation. Enumerate the key assumption.</div><div class="qm">5 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="cl cd"><strong>Definition:</strong> Naive Bayes is a probabilistic classifier based on Bayes' Theorem that classifies data by computing the posterior probability of each class given the features, and predicts the class with the highest posterior.</div>
+    <div class="fm">
+      <div class="fl"><span>Bayes' Theorem:</span>  P(C|X) = P(X|C)·P(C) / P(X)</div>
+      <div class="fl"><span>Naive Bayes Rule:</span>  P(C|x₁,...,xₙ) ∝ P(C) × ΠP(xᵢ|C)</div>
+      <div class="fl">Predict: <em>argmax_C [ P(C) × P(x₁|C) × P(x₂|C) × ... × P(xₙ|C) ]</em></div>
+    </div>
+    <h4>Key Assumption — Conditional Independence</h4>
+    <p>All features x₁, x₂, ..., xₙ are <strong>mutually conditionally independent</strong> given the class label C:</p>
+    <div class="fm"><div class="fl">P(x₁,x₂,...,xₙ|C) = P(x₁|C) × P(x₂|C) × ... × P(xₙ|C)</div></div>
+    <p><strong>Why "naive"?</strong> In reality, features are often correlated. This assumption simplifies computation enormously — instead of computing a joint distribution over all features, we compute n separate conditional probabilities. Despite this simplification, Naive Bayes performs well in practice, especially for text classification.</p>
+  </div>
+</div>
+
+<!-- Q2b -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 2(b)</span>
+    <div><div class="qt">Naive Bayes classifier on customer transaction dataset. Predict Purchase for: Product=Headphones, Price=low, Quantity=1, Day=Weekday.</div><div class="qm">10 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="num">
+      <div class="nt">🔢 Naive Bayes — Customer Purchase Prediction</div>
+      <div class="st"><div class="sn">1</div><div class="sc"><strong>Dataset (10 records):</strong>
+        <table class="dt" style="margin-top:6px;">
+          <tr><th>#</th><th>Product</th><th>Price</th><th>Qty</th><th>Day</th><th>Purchase</th></tr>
+          <tr><td>1</td><td>Laptop</td><td>High</td><td>1</td><td>Weekday</td><td class="g">Yes</td></tr>
+          <tr><td>2</td><td>Headphones</td><td>Low</td><td>2</td><td>Weekend</td><td class="r">No</td></tr>
+          <tr><td>3</td><td>Mouse</td><td>Low</td><td>3</td><td>Weekday</td><td class="g">Yes</td></tr>
+          <tr><td>4</td><td>Keyboard</td><td>Low</td><td>1</td><td>Weekend</td><td class="g">Yes</td></tr>
+          <tr><td>5</td><td>Monitor</td><td>High</td><td>1</td><td>Weekday</td><td class="r">No</td></tr>
+          <tr><td>6</td><td>Laptop</td><td>High</td><td>1</td><td>Weekend</td><td class="g">Yes</td></tr>
+          <tr><td>7</td><td>Headphones</td><td>Low</td><td>1</td><td>Weekday</td><td class="r">No</td></tr>
+          <tr><td>8</td><td>Mouse</td><td>Low</td><td>2</td><td>Weekend</td><td class="g">Yes</td></tr>
+          <tr><td>9</td><td>Keyboard</td><td>Low</td><td>1</td><td>Weekday</td><td class="r">No</td></tr>
+          <tr><td>10</td><td>Monitor</td><td>High</td><td>1</td><td>Weekend</td><td class="g">Yes</td></tr>
+        </table>
+        Yes=6 (rows 1,3,4,6,8,10) | No=4 (rows 2,5,7,9)
+      </div></div>
+      <div class="st"><div class="sn">2</div><div class="sc"><strong>Prior Probabilities:</strong><br>P(Yes)=6/10=0.6 &nbsp;&nbsp; P(No)=4/10=0.4</div></div>
+      <div class="st"><div class="sn">3</div><div class="sc"><strong>Conditional probabilities for YES class:</strong><br>
+        P(Headphones|Yes) = 0/6 → Laplace: (0+1)/(6+5) = <span class="y">1/11=0.091</span> (5 product types)<br>
+        P(Low|Yes): rows 3,4,8 = 3 Low in Yes → 3/6 = <span class="y">0.5</span><br>
+        P(Qty=1|Yes): rows 1,4,6,10 = 4 → 4/6 = <span class="y">0.667</span><br>
+        P(Weekday|Yes): rows 1,3 = 2 → 2/6 = <span class="y">0.333</span>
+      </div></div>
+      <div class="st"><div class="sn">4</div><div class="sc"><strong>Conditional probabilities for NO class:</strong><br>
+        P(Headphones|No): rows 2,7 = 2 → 2/4 = <span class="y">0.5</span><br>
+        P(Low|No): rows 2,7,9 = 3 → 3/4 = <span class="y">0.75</span><br>
+        P(Qty=1|No): rows 5,7,9 = 3 → 3/4 = <span class="y">0.75</span><br>
+        P(Weekday|No): rows 5,7,9 = 3 → 3/4 = <span class="y">0.75</span>
+      </div></div>
+      <div class="st"><div class="sn">5</div><div class="sc"><strong>Compute posteriors for X=(Headphones, Low, 1, Weekday):</strong><br>
+        P(Yes|X) ∝ 0.6 × 0.091 × 0.5 × 0.667 × 0.333<br>
+        = 0.6 × 0.091 × 0.5 × 0.222 = 0.6 × 0.0101 = <span class="g">0.00606</span><br><br>
+        P(No|X) ∝ 0.4 × 0.5 × 0.75 × 0.75 × 0.75<br>
+        = 0.4 × 0.2109 = <span class="r">0.08438</span>
+      </div></div>
+    </div>
+    <div class="ab"><strong>P(No|X)=0.084 >> P(Yes|X)=0.006</strong><br><strong>∴ Prediction: Purchase = NO</strong> for (Headphones, Low price, Qty=1, Weekday)</div>
+  </div>
+</div>
+
+<!-- Q3a -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 3(a)</span>
+    <div><div class="qt">Explain how changing the tuning parameter λ in ridge regression affects the model. (i) λ→0 (ii) λ→∞</div><div class="qm">5 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="fm"><div class="fl"><span>Ridge Regression Cost:</span> J = MSE + <em>λ·Σβᵢ²</em></div></div>
+    <div class="cg">
+      <div class="cc"><h5 style="color:var(--grn);">(i) λ → 0 (Very Small)</h5><ul>
+        <li>Penalty term ≈ 0; cost ≈ plain MSE</li>
+        <li>Coefficients are barely penalized</li>
+        <li>Model behaves like <strong>ordinary linear regression</strong></li>
+        <li>May overfit if model is complex</li>
+        <li>High variance, low bias</li>
+      </ul></div>
+      <div class="cc"><h5 style="color:var(--red);">(ii) λ → ∞ (Very Large)</h5><ul>
+        <li>Penalty dominates; to minimize J, all βᵢ → 0</li>
+        <li>Model becomes extremely simple (nearly constant)</li>
+        <li>Results in <strong>underfitting</strong></li>
+        <li>High bias, low variance</li>
+        <li>Model loses all predictive power</li>
+      </ul></div>
+    </div>
+    <div class="cl ck"><strong>Optimal λ:</strong> Choose via cross-validation — balances the bias-variance tradeoff. Provides the best generalization performance on unseen data.</div>
+  </div>
+</div>
+
+<!-- Q3b -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 3(b)</span>
+    <div><div class="qt">Fit linear regression (OLS) for age vs test score data. Find residual error. Predict score for age=21.</div><div class="qm">10 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="num">
+      <div class="nt">🔢 Linear Regression — Age vs Test Score</div>
+      <div class="st"><div class="sn">1</div><div class="sc"><strong>Computation table (n=6):</strong>
+        <table class="dt" style="margin-top:7px;">
+          <tr><th>x(Age)</th><th>y(Score)</th><th>x²</th><th>xy</th></tr>
+          <tr><td>16</td><td>85</td><td>256</td><td>1360</td></tr>
+          <tr><td>18</td><td>90</td><td>324</td><td>1620</td></tr>
+          <tr><td>20</td><td>92</td><td>400</td><td>1840</td></tr>
+          <tr><td>22</td><td>88</td><td>484</td><td>1936</td></tr>
+          <tr><td>24</td><td>95</td><td>576</td><td>2280</td></tr>
+          <tr><td>26</td><td>92</td><td>676</td><td>2392</td></tr>
+          <tr class="hl"><td><strong>Σ=126</strong></td><td><strong>Σ=542</strong></td><td><strong>Σ=2716</strong></td><td><strong>Σ=11428</strong></td></tr>
+        </table>
+      </div></div>
+      <div class="st"><div class="sn">2</div><div class="sc"><strong>Calculate β₁:</strong><br>
+        β₁ = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²)<br>
+        = (6×11428 − 126×542)/(6×2716 − 126²)<br>
+        = (68568 − 68292)/(16296 − 15876) = 276/420 = <span class="y">0.657</span>
+      </div></div>
+      <div class="st"><div class="sn">3</div><div class="sc"><strong>Calculate β₀:</strong><br>
+        x̄=126/6=21 &nbsp;&nbsp; ȳ=542/6=90.33<br>
+        β₀ = 90.33 − 0.657×21 = 90.33 − 13.8 = <span class="y">76.53</span>
+      </div></div>
+      <div class="st"><div class="sn">4</div><div class="sc"><strong>Regression line: ŷ = 76.53 + 0.657x</strong></div></div>
+      <div class="st"><div class="sn">5</div><div class="sc"><strong>Residual errors (y − ŷ):</strong>
+        <table class="dt" style="margin-top:6px;">
+          <tr><th>x</th><th>Actual y</th><th>ŷ = 76.53+0.657x</th><th>Residual y−ŷ</th></tr>
+          <tr><td>16</td><td>85</td><td>87.04</td><td class="r">−2.04</td></tr>
+          <tr><td>18</td><td>90</td><td>88.36</td><td class="g">+1.64</td></tr>
+          <tr><td>20</td><td>92</td><td>89.67</td><td class="g">+2.33</td></tr>
+          <tr><td>22</td><td>88</td><td>90.99</td><td class="r">−2.99</td></tr>
+          <tr><td>24</td><td>95</td><td>92.31</td><td class="g">+2.69</td></tr>
+          <tr><td>26</td><td>92</td><td>93.63</td><td class="r">−1.63</td></tr>
+        </table>
+      </div></div>
+      <div class="st"><div class="sn">6</div><div class="sc"><strong>Predict for Age = 21:</strong><br>
+        ŷ = 76.53 + 0.657×21 = 76.53 + 13.8 = <span class="fa">90.33</span>
+      </div></div>
+    </div>
+    <div class="ab"><strong>Regression line: ŷ = 76.53 + 0.657x</strong><br><strong>Predicted test score for age 21 = 90.33</strong></div>
+  </div>
+</div>
+
+<!-- Q4a SKIPPED -->
+<div class="skipped">⛔ <div><strong>Q 4(a) — SKIPPED: Cross-Validation vs Hold-out method</strong> — Cross-validation is not in your current DSC17/GE7c syllabus. Skipped.</div></div>
+
+<!-- Q4b -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 4(b)</span>
+    <div><div class="qt">Complete Linkage hierarchical clustering on customer data (C1–C6). Compute Euclidean distance matrix and construct dendrogram.</div><div class="qm">10 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="num">
+      <div class="nt">🔢 Complete Linkage Hierarchical Clustering</div>
+      <div class="st"><div class="sn">1</div><div class="sc"><strong>Data: C1(0.85,0.62), C2(0.45,0.78), C3(0.92,0.55), C4(0.38,0.43), C5(0.73,0.81), C6(0.56,0.67)</strong><br>
+        <strong>Distance Matrix (Euclidean):</strong>
+        <table class="dt" style="margin-top:7px;font-size:0.78rem;">
+          <tr><th></th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>C6</th></tr>
+          <tr><td>C1</td><td>—</td><td>0.431</td><td class="g">0.099</td><td>0.507</td><td>0.225</td><td>0.294</td></tr>
+          <tr><td>C2</td><td>0.431</td><td>—</td><td>0.523</td><td>0.357</td><td>0.282</td><td class="g">0.156</td></tr>
+          <tr><td>C3</td><td>0.099</td><td>0.523</td><td>—</td><td>0.553</td><td>0.322</td><td>0.379</td></tr>
+          <tr><td>C4</td><td>0.507</td><td>0.357</td><td>0.553</td><td>—</td><td>0.517</td><td>0.300</td></tr>
+          <tr><td>C5</td><td>0.225</td><td>0.282</td><td>0.322</td><td>0.517</td><td>—</td><td>0.220</td></tr>
+          <tr><td>C6</td><td>0.294</td><td>0.156</td><td>0.379</td><td>0.300</td><td>0.220</td><td>—</td></tr>
+        </table>
+      </div></div>
+      <div class="st"><div class="sn">2</div><div class="sc"><strong>Iteration 1 — Min distance = d(C1,C3)=0.099 → Merge {C1,C3}</strong><br>
+        Complete Linkage update (MAX distances to new cluster):<br>
+        d({C1,C3},C2)=max(0.431,0.523)=0.523 | d({C1,C3},C4)=max(0.507,0.553)=0.553<br>
+        d({C1,C3},C5)=max(0.225,0.322)=0.322 | d({C1,C3},C6)=max(0.294,0.379)=0.379
+      </div></div>
+      <div class="st"><div class="sn">3</div><div class="sc"><strong>Iteration 2 — Min distance = d(C2,C6)=0.156 → Merge {C2,C6}</strong><br>
+        Update: d({C2,C6},C4)=max(0.357,0.300)=0.357<br>
+        d({C2,C6},C5)=max(0.282,0.220)=0.282<br>
+        d({C1,C3},{C2,C6})=max(0.523,0.379)=0.523
+      </div></div>
+      <div class="st"><div class="sn">4</div><div class="sc"><strong>Iteration 3 — Min = d({C2,C6},C5)=0.282 → Merge {C2,C5,C6}</strong><br>
+        Update: d({C2,C5,C6},C4)=max(0.357,0.517)=0.517<br>
+        d({C1,C3},{C2,C5,C6})=max(0.523,0.322)=0.523
+      </div></div>
+      <div class="st"><div class="sn">5</div><div class="sc"><strong>Iteration 4 — Min = d({C2,C5,C6},C4)=0.517 → Merge {C2,C4,C5,C6}</strong><br>
+        d({C1,C3},{C2,C4,C5,C6})=max(0.523,0.553)=0.553
+      </div></div>
+      <div class="st"><div class="sn">6</div><div class="sc"><strong>Iteration 5 — d=0.553 → Merge all → {C1,C2,C3,C4,C5,C6}</strong></div></div>
+    </div>
+    <div class="dg">
+      <svg viewBox="0 0 600 210" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="210" fill="#10121b" rx="8"/>
+        <text x="300" y="16" text-anchor="middle" fill="#9499b7" font-family="Nunito" font-size="10" font-weight="700">DENDROGRAM — Complete Linkage Hierarchical Clustering</text>
+        <!-- Customer labels -->
+        <text x="70" y="195" text-anchor="middle" fill="#38f9d7" font-family="Nunito" font-size="10" font-weight="700">C1</text>
+        <text x="160" y="195" text-anchor="middle" fill="#38f9d7" font-family="Nunito" font-size="10" font-weight="700">C3</text>
+        <text x="260" y="195" text-anchor="middle" fill="#38f9d7" font-family="Nunito" font-size="10" font-weight="700">C2</text>
+        <text x="340" y="195" text-anchor="middle" fill="#38f9d7" font-family="Nunito" font-size="10" font-weight="700">C6</text>
+        <text x="420" y="195" text-anchor="middle" fill="#38f9d7" font-family="Nunito" font-size="10" font-weight="700">C5</text>
+        <text x="510" y="195" text-anchor="middle" fill="#38f9d7" font-family="Nunito" font-size="10" font-weight="700">C4</text>
+        <!-- Vertical stems -->
+        <line x1="70" y1="180" x2="70" y2="165" stroke="#38f9d7" stroke-width="1.5"/>
+        <line x1="160" y1="180" x2="160" y2="165" stroke="#38f9d7" stroke-width="1.5"/>
+        <line x1="260" y1="180" x2="260" y2="155" stroke="#38f9d7" stroke-width="1.5"/>
+        <line x1="340" y1="180" x2="340" y2="155" stroke="#38f9d7" stroke-width="1.5"/>
+        <line x1="420" y1="180" x2="420" y2="145" stroke="#38f9d7" stroke-width="1.5"/>
+        <line x1="510" y1="180" x2="510" y2="105" stroke="#38f9d7" stroke-width="1.5"/>
+        <!-- Merge 1: C1+C3 at d=0.099 -->
+        <line x1="70" y1="165" x2="160" y2="165" stroke="#f9ca24" stroke-width="2"/>
+        <line x1="115" y1="165" x2="115" y2="120" stroke="#f9ca24" stroke-width="2"/>
+        <text x="20" y="169" fill="#f9ca24" font-family="Nunito" font-size="7">d=0.099</text>
+        <!-- Merge 2: C2+C6 at d=0.156 -->
+        <line x1="260" y1="155" x2="340" y2="155" stroke="#ff6b6b" stroke-width="2"/>
+        <line x1="300" y1="155" x2="300" y2="130" stroke="#ff6b6b" stroke-width="2"/>
+        <text x="350" y="159" fill="#ff6b6b" font-family="Nunito" font-size="7">d=0.156</text>
+        <!-- Merge 3: {C2,C6}+C5 at d=0.282 -->
+        <line x1="300" y1="130" x2="420" y2="130" stroke="#7c6aff" stroke-width="2"/>
+        <line x1="360" y1="130" x2="360" y2="105" stroke="#7c6aff" stroke-width="2"/>
+        <text x="430" y="134" fill="#7c6aff" font-family="Nunito" font-size="7">d=0.282</text>
+        <!-- Merge 4: {C2,C5,C6}+C4 at d=0.517 -->
+        <line x1="360" y1="105" x2="510" y2="105" stroke="#3de87b" stroke-width="2"/>
+        <line x1="435" y1="105" x2="435" y2="75" stroke="#3de87b" stroke-width="2"/>
+        <text x="520" y="109" fill="#3de87b" font-family="Nunito" font-size="7">d=0.517</text>
+        <!-- Merge 5: {C1,C3}+{rest} at d=0.553 -->
+        <line x1="115" y1="120" x2="435" y2="120" stroke="#ff6b6b" stroke-width="2" opacity="0.5"/>
+        <line x1="275" y1="120" x2="275" y2="48" stroke="#ff6b6b" stroke-width="2" opacity="0.5"/>
+        <line x1="435" y1="75" x2="435" y2="48" stroke="#ff6b6b" stroke-width="2" opacity="0.5"/>
+        <line x1="275" y1="48" x2="435" y2="48" stroke="#ff6b6b" stroke-width="2" opacity="0.5"/>
+        <text x="8" y="52" fill="#ff6b6b" font-family="Nunito" font-size="7">d=0.553</text>
+        <!-- Y axis label -->
+        <text x="8" y="105" fill="#9499b7" font-family="Nunito" font-size="7">d=0.517</text>
+        <text x="8" y="130" fill="#9499b7" font-family="Nunito" font-size="7">d=0.282</text>
+        <text x="8" y="120" fill="#9499b7" font-family="Nunito" font-size="7">d=0.120</text>
+        <text x="300" y="30" text-anchor="middle" fill="#9499b7" font-family="Nunito" font-size="9">Merges: {C1,C3}→{C2,C6}→{C2,C5,C6}→{C2,C4,C5,C6}→All</text>
+      </svg>
+    </div>
+    <div class="ab"><strong>Merging sequence:</strong><br>
+      Step 1: Merge C1+C3 at d=0.099<br>
+      Step 2: Merge C2+C6 at d=0.156<br>
+      Step 3: Merge {C2,C6}+C5 at d=0.282<br>
+      Step 4: Merge {C2,C5,C6}+C4 at d=0.517<br>
+      Step 5: Merge {C1,C3}+{C2,C4,C5,C6} at d=0.553</div>
+  </div>
+</div>
+
+<!-- Q5a -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 5(a)</span>
+    <div><div class="qt">For a maximal margin classifier, which points are called support vectors? Discuss capability for data which is not linearly separable.</div><div class="qm">5 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="cl cd"><strong>Support Vectors:</strong> The training data points that lie <strong>closest to the decision hyperplane</strong> — on the margin boundaries w·x+b=+1 or w·x+b=−1. These are the only points that determine the position of the hyperplane.</div>
+    <ul>
+      <li>Removing non-support vector points doesn't change the model</li>
+      <li>Support vectors are the most <strong>informative</strong> and <strong>critical</strong> points</li>
+      <li>The margin = 2/||w||, maximized by the SVM objective</li>
+    </ul>
+    <h4>For Non-Linearly Separable Data</h4>
+    <div class="cg">
+      <div class="cc"><h5 style="color:var(--yel);">Soft Margin SVM (C parameter)</h5><ul>
+        <li>Allows some misclassifications by introducing slack variables ξᵢ ≥ 0</li>
+        <li>Objective: Minimize ½||w||² + C·Σξᵢ</li>
+        <li>C controls trade-off: large C = less tolerance for errors; small C = more tolerance</li>
+        <li>More robust to noisy/overlapping data</li>
+      </ul></div>
+      <div class="cc"><h5 style="color:var(--acc);">Kernel Trick</h5><ul>
+        <li>Maps data to higher-dimensional space where it becomes linearly separable</li>
+        <li>No need to compute transformation explicitly</li>
+        <li>Common kernels: Linear, Polynomial, RBF/Gaussian, Sigmoid</li>
+        <li>RBF kernel: K(x,y)=e^(−γ||x−y||²) — most popular</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q5b -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 5(b)</span>
+    <div><div class="qt">Describe the structure of a multilayer neural network with example. General strategies to prevent neural network from overfitting.</div><div class="qm">5 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <h4>Structure of MLP</h4>
+    <p>An MLP consists of multiple layers of neurons organized as:</p>
+    <div class="cg">
+      <div class="cc"><h5 style="color:var(--acc);">Input Layer</h5><ul><li>Receives raw features (one neuron per feature)</li><li>No computation — just passes values forward</li><li>Example: 3 neurons for a 3-feature dataset</li></ul></div>
+      <div class="cc"><h5 style="color:var(--grn);">Hidden Layer(s)</h5><ul><li>One or more layers between input and output</li><li>Each neuron: z=Σ(wᵢxᵢ)+b, output=σ(z)</li><li>Learns intermediate representations (features)</li></ul></div>
+      <div class="cc"><h5 style="color:var(--red);">Output Layer</h5><ul><li>Produces final prediction</li><li>Binary: 1 neuron + sigmoid</li><li>Multi-class: K neurons + softmax</li></ul></div>
+      <div class="cc"><h5 style="color:var(--yel);">Example</h5><ul><li>Predict pass/fail from (hours studied, attendance, GPA)</li><li>Input: 3 neurons | Hidden: 4 neurons | Output: 1 neuron (sigmoid)</li><li>Connections: each neuron connects to all neurons in next layer</li></ul></div>
+    </div>
+    <h4>Strategies to Prevent Overfitting in Neural Networks</h4>
+    <ul>
+      <li><strong>Dropout:</strong> Randomly deactivate neurons during training (e.g., 50%) — forces network to learn redundant representations</li>
+      <li><strong>L1/L2 Regularization:</strong> Add penalty on weights to loss function — discourages large weights</li>
+      <li><strong>Early Stopping:</strong> Monitor validation loss — stop training when it starts increasing even if training loss is decreasing</li>
+      <li><strong>More training data</strong> — overfitting less likely with larger datasets</li>
+      <li><strong>Batch Normalization:</strong> Normalize activations between layers — stabilizes training</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q5c -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 5(c)</span>
+    <div><div class="qt">Calculate probability of death for: BP=130mmHg, Cholesterol=280mg/100mL, Glucose=120mg/100mL using given logistic regression coefficients.</div><div class="qm">5 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="num">
+      <div class="nt">🔢 Logistic Regression — Probability of Death</div>
+      <div class="st"><div class="sn">1</div><div class="sc"><strong>Given model:</strong><br>
+        z = β₀ + β₁×BP + β₂×Cholesterol + β₃×Glucose<br>
+        β₀=−17.2, β₁=0.112, β₂=0.0071, β₃=0.0075
+      </div></div>
+      <div class="st"><div class="sn">2</div><div class="sc"><strong>Compute z for BP=130, Cholesterol=280, Glucose=120:</strong><br>
+        z = −17.2 + (0.112)(130) + (0.0071)(280) + (0.0075)(120)<br>
+        = −17.2 + 14.56 + 1.988 + 0.9<br>
+        = −17.2 + 17.448 = <span class="y">+0.248</span>
+      </div></div>
+      <div class="st"><div class="sn">3</div><div class="sc"><strong>Apply sigmoid:</strong><br>
+        P = σ(0.248) = 1/(1 + e^(−0.248))<br>
+        e^(−0.248) ≈ 0.7807<br>
+        P = 1/(1 + 0.7807) = 1/1.7807 = <span class="fa">0.5616 = 56.2%</span>
+      </div></div>
+    </div>
+    <div class="ab"><strong>Probability of death = 56.2%</strong><br>The model predicts a slightly above 50% probability of sudden death for this patient profile. Since P > 0.5, the patient would be classified as high risk.</div>
+  </div>
+</div>
+
+<!-- Q6a -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 6(a)</span>
+    <div><div class="qt">Discuss the importance of feature selection in Machine Learning. Describe the various strategies for feature selection.</div><div class="qm">5 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <h4>Importance of Feature Selection</h4>
+    <ul>
+      <li><strong>Reduces overfitting</strong> — fewer irrelevant features mean less noise for the model to memorize</li>
+      <li><strong>Improves accuracy</strong> — removing noisy features helps the model focus on truly relevant information</li>
+      <li><strong>Reduces training time</strong> — fewer features = less computation</li>
+      <li><strong>Addresses curse of dimensionality</strong> — high dimensions make data sparse and algorithms slow</li>
+      <li><strong>Improves interpretability</strong> — simpler models are easier to explain</li>
+    </ul>
+    <h4>Feature Selection Strategies</h4>
+    <div class="cg">
+      <div class="cc"><h5 style="color:var(--grn);">Filter Methods</h5><ul>
+        <li>Evaluate features using statistical measures, independent of model</li>
+        <li>Methods: Correlation, Chi-Square, Information Gain</li>
+        <li>Fast but ignores interactions between features</li>
+      </ul></div>
+      <div class="cc"><h5 style="color:var(--acc);">Wrapper Methods</h5><ul>
+        <li>Use the ML model itself to evaluate feature subsets</li>
+        <li>Methods: Forward Selection, Backward Elimination, RFE</li>
+        <li>Accurate but computationally expensive</li>
+      </ul></div>
+      <div class="cc"><h5 style="color:var(--yel);">Embedded Methods</h5><ul>
+        <li>Feature selection occurs during model training</li>
+        <li>Methods: LASSO (L1) regression, Decision Tree importance</li>
+        <li>Good balance of speed and accuracy</li>
+      </ul></div>
+      <div class="cc"><h5 style="color:var(--cyn);">PCA-based Selection</h5><ul>
+        <li>Transform to principal components capturing maximum variance</li>
+        <li>Select top k components instead of original features</li>
+        <li>Unsupervised — doesn't use class labels</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6b -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 6(b)</span>
+    <div><div class="qt">Using Entropy criterion, construct a decision tree for the customer purchase dataset (Age Group, Income Level, Purchase).</div><div class="qm">10 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="num">
+      <div class="nt">🔢 Decision Tree — ID3 with Entropy</div>
+      <div class="st"><div class="sn">1</div><div class="sc"><strong>Dataset (8 records), Features: Age Group, Income Level, Class: Purchase:</strong>
+        <table class="dt" style="margin-top:6px;">
+          <tr><th>#</th><th>Age Group</th><th>Income Level</th><th>Purchase (Class)</th></tr>
+          <tr><td>1</td><td>Young</td><td>High</td><td class="g">Yes</td></tr>
+          <tr><td>2</td><td>Middle</td><td>Low</td><td class="r">No</td></tr>
+          <tr><td>3</td><td>Senior</td><td>High</td><td class="g">Yes</td></tr>
+          <tr><td>4</td><td>Young</td><td>Low</td><td class="r">No</td></tr>
+          <tr><td>5</td><td>Middle</td><td>High</td><td class="r">No</td></tr>
+          <tr><td>6</td><td>Senior</td><td>Low</td><td class="g">Yes</td></tr>
+          <tr><td>7</td><td>Young</td><td>High</td><td class="g">Yes</td></tr>
+          <tr><td>8</td><td>Middle</td><td>Low</td><td class="r">No</td></tr>
+        </table>
+        Yes=4 (rows 1,3,6,7) | No=4 (rows 2,4,5,8)
+      </div></div>
+      <div class="st"><div class="sn">2</div><div class="sc"><strong>Entropy of full dataset:</strong><br>
+        H(S) = −(4/8)log₂(4/8) − (4/8)log₂(4/8) = −0.5×(−1) − 0.5×(−1) = <span class="y">1.0 bit</span>
+      </div></div>
+      <div class="st"><div class="sn">3</div><div class="sc"><strong>IG for Age Group:</strong><br>
+        Young (rows 1,4,7): Yes=2, No=1 → H = −(2/3)log₂(2/3)−(1/3)log₂(1/3) = 0.918<br>
+        Middle (rows 2,5,8): Yes=0, No=3 → H = 0 (pure No!)<br>
+        Senior (rows 3,6): Yes=2, No=0 → H = 0 (pure Yes!)<br>
+        IG(AgeGroup) = 1.0 − (3/8)×0.918 − (3/8)×0 − (2/8)×0 = 1.0 − 0.344 = <span class="g">0.656</span>
+      </div></div>
+      <div class="st"><div class="sn">4</div><div class="sc"><strong>IG for Income Level:</strong><br>
+        High (rows 1,3,5,7): Yes=3(rows 1,3,7), No=1(row 5) → H = −(3/4)log₂(3/4)−(1/4)log₂(1/4) = 0.311+0.5 = 0.811<br>
+        Low (rows 2,4,6,8): Yes=1(row 6), No=3 → H = 0.811 (symmetric)<br>
+        IG(Income) = 1.0 − (4/8)×0.811 − (4/8)×0.811 = 1.0 − 0.811 = <span class="y">0.189</span>
+      </div></div>
+      <div class="st"><div class="sn">5</div><div class="sc"><strong>IG(AgeGroup)=0.656 > IG(Income)=0.189 → Choose Age Group as ROOT</strong><br>
+        Middle → pure No (H=0) → Leaf: No<br>
+        Senior → pure Yes (H=0) → Leaf: Yes<br>
+        Young → not pure → split on Income Level:<br>
+        &nbsp;&nbsp;Young+High (rows 1,7): Yes=2, No=0 → Leaf: Yes<br>
+        &nbsp;&nbsp;Young+Low (row 4): Yes=0, No=1 → Leaf: No
+      </div></div>
+    </div>
+    <div class="dg">
+      <svg viewBox="0 0 540 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="540" height="200" fill="#10121b" rx="8"/>
+        <!-- Root -->
+        <rect x="185" y="8" width="170" height="30" rx="8" fill="#1e2130" stroke="#f9ca24" stroke-width="2"/>
+        <text x="270" y="27" text-anchor="middle" fill="#f9ca24" font-family="Nunito" font-size="12" font-weight="800">Age Group?</text>
+        <!-- Branch to Middle -->
+        <line x1="200" y1="38" x2="80" y2="80" stroke="#9499b7" stroke-width="1.5"/>
+        <text x="120" y="62" fill="#7a7f9a" font-family="Nunito" font-size="9">Middle</text>
+        <rect x="30" y="80" width="100" height="28" rx="8" fill="rgba(255,107,107,0.15)" stroke="#ff6b6b" stroke-width="1.5"/>
+        <text x="80" y="98" text-anchor="middle" fill="#ff6b6b" font-family="Nunito" font-size="11" font-weight="700">NO (pure)</text>
+        <!-- Branch to Senior -->
+        <line x1="340" y1="38" x2="460" y2="80" stroke="#9499b7" stroke-width="1.5"/>
+        <text x="415" y="62" fill="#7a7f9a" font-family="Nunito" font-size="9">Senior</text>
+        <rect x="410" y="80" width="110" height="28" rx="8" fill="rgba(61,232,123,0.15)" stroke="#3de87b" stroke-width="1.5"/>
+        <text x="465" y="98" text-anchor="middle" fill="#3de87b" font-family="Nunito" font-size="11" font-weight="700">YES (pure)</text>
+        <!-- Branch to Young -->
+        <line x1="270" y1="38" x2="270" y2="80" stroke="#9499b7" stroke-width="1.5"/>
+        <text x="279" y="65" fill="#7a7f9a" font-family="Nunito" font-size="9">Young</text>
+        <rect x="185" y="80" width="170" height="30" rx="8" fill="#1e2130" stroke="#7c6aff" stroke-width="2"/>
+        <text x="270" y="99" text-anchor="middle" fill="#7c6aff" font-family="Nunito" font-size="11" font-weight="800">Income Level?</text>
+        <!-- Branch Income High -->
+        <line x1="220" y1="110" x2="160" y2="152" stroke="#9499b7" stroke-width="1.5"/>
+        <text x="170" y="135" fill="#7a7f9a" font-family="Nunito" font-size="9">High</text>
+        <rect x="100" y="152" width="120" height="28" rx="8" fill="rgba(61,232,123,0.15)" stroke="#3de87b" stroke-width="1.5"/>
+        <text x="160" y="170" text-anchor="middle" fill="#3de87b" font-family="Nunito" font-size="11" font-weight="700">YES</text>
+        <!-- Branch Income Low -->
+        <line x1="320" y1="110" x2="380" y2="152" stroke="#9499b7" stroke-width="1.5"/>
+        <text x="360" y="135" fill="#7a7f9a" font-family="Nunito" font-size="9">Low</text>
+        <rect x="320" y="152" width="120" height="28" rx="8" fill="rgba(255,107,107,0.15)" stroke="#ff6b6b" stroke-width="1.5"/>
+        <text x="380" y="170" text-anchor="middle" fill="#ff6b6b" font-family="Nunito" font-size="11" font-weight="700">NO</text>
+        <!-- Labels -->
+        <text x="270" y="190" text-anchor="middle" fill="#7a7f9a" font-family="Nunito" font-size="8">IG(Age)=0.656 > IG(Income)=0.189 → Age is root</text>
+      </svg>
+    </div>
+    <div class="ab"><strong>Decision Tree Rules:</strong><br>
+      • Age=Middle → Purchase=NO<br>
+      • Age=Senior → Purchase=YES<br>
+      • Age=Young AND Income=High → Purchase=YES<br>
+      • Age=Young AND Income=Low → Purchase=NO</div>
+  </div>
+</div>
+
+<!-- Q7a -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 7(a)</span>
+    <div><div class="qt">What do you understand by Principal Component Analysis (PCA)? Enumerate the steps involved in performing PCA.</div><div class="qm">5 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="cl cd"><strong>PCA Definition:</strong> Principal Component Analysis is an unsupervised dimensionality reduction technique that transforms a high-dimensional dataset into lower dimensions by finding new orthogonal axes (principal components) that capture maximum variance in the data.</div>
+    <h4>Steps in PCA</h4>
+    <ol>
+      <li><strong>Standardize the data</strong> — for each feature: X_scaled = (X−μ)/σ → ensures all features have mean=0, std=1 (prevents scale dominance)</li>
+      <li><strong>Compute the Covariance Matrix</strong> — captures how features vary together; size n×n for n features: Cov = (1/m)×XᵀX</li>
+      <li><strong>Compute Eigenvalues and Eigenvectors</strong> — solve Cov·v = λ·v; eigenvectors = directions of maximum variance (principal components); eigenvalues = amount of variance captured</li>
+      <li><strong>Sort eigenvectors by eigenvalue</strong> (descending) — eigenvector with largest eigenvalue = PC1 (captures most variance)</li>
+      <li><strong>Select top k components</strong> — choose k that together explain sufficient variance (typically ≥95%). Use Scree plot to find the "elbow"</li>
+      <li><strong>Project data</strong> — X_new = X_standardized × W (W = matrix of k selected eigenvectors) → this is your k-dimensional reduced dataset</li>
+    </ol>
+  </div>
+</div>
+
+<!-- Q7b -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 7(b)</span>
+    <div><div class="qt">Explain how SVM can be used for multiclass classification.</div><div class="qm">5 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="cl cd"><strong>Problem:</strong> Standard SVM is a <strong>binary classifier</strong>. For K classes, we need strategies to extend it to multiclass.</div>
+    <div class="cg">
+      <div class="cc">
+        <h5 style="color:var(--acc);">Strategy 1: One-vs-All (OvA) / One-vs-Rest</h5>
+        <ul>
+          <li>Train <strong>K binary classifiers</strong> — one for each class vs. all others combined</li>
+          <li>Classifier i: class i = positive, all other classes = negative</li>
+          <li>Prediction: apply all K classifiers, assign to class with highest decision score</li>
+          <li>Pros: Simple, fast | Cons: class imbalance problem</li>
+          <li>Example (3 classes: cat, dog, bird):<br>SVM1: cat vs {dog,bird}<br>SVM2: dog vs {cat,bird}<br>SVM3: bird vs {cat,dog}</li>
+        </ul>
+      </div>
+      <div class="cc">
+        <h5 style="color:var(--grn);">Strategy 2: One-vs-One (OvO)</h5>
+        <ul>
+          <li>Train <strong>K(K−1)/2 binary classifiers</strong> — one for each pair of classes</li>
+          <li>Each classifier trained only on data from its two classes</li>
+          <li>Prediction: majority voting — each classifier votes for one class</li>
+          <li>Pros: Each classifier sees balanced data | Cons: many classifiers for large K</li>
+          <li>Example (3 classes): 3 classifiers — cat vs dog, cat vs bird, dog vs bird</li>
+          <li>Final decision: whichever class wins most duels</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cl ck"><strong>In Practice:</strong> OvO tends to perform better because each individual classifier only deals with 2 classes, so the problem is simpler. Most SVM implementations use OvO by default. For 10 classes: OvA needs 10 classifiers; OvO needs 45 classifiers.</div>
+  </div>
+</div>
+
+<!-- Q7c -->
+<div class="qb">
+  <div class="qh"><span class="qn" style="background:rgba(56,249,215,0.1);color:var(--cyn);">Q 7(c)</span>
+    <div><div class="qt">Calculate output of single-layer neural network: x1=0.7, x2=0.3, w1=0.5, w2=−0.2, bias=0.1. Use sigmoid.</div><div class="qm">5 Marks</div></div>
+  </div>
+  <div class="qdy">
+    <div class="num">
+      <div class="nt">🔢 Neural Network Output Calculation</div>
+      <div class="st"><div class="sn">1</div><div class="sc"><strong>Compute weighted sum z:</strong><br>
+        z = w₁×x₁ + w₂×x₂ + bias<br>
+        z = (0.5)(0.7) + (−0.2)(0.3) + 0.1<br>
+        z = 0.35 − 0.06 + 0.1 = <span class="y">0.39</span>
+      </div></div>
+      <div class="st"><div class="sn">2</div><div class="sc"><strong>Apply Sigmoid activation:</strong><br>
+        y = σ(0.39) = 1/(1 + e^(−0.39))<br>
+        e^(−0.39) ≈ 0.677<br>
+        y = 1/(1 + 0.677) = 1/1.677 = <span class="fa">0.596</span>
+      </div></div>
+      <div class="st"><div class="sn">3</div><div class="sc"><strong>Classification decision:</strong><br>
+        y = 0.596 ≥ 0.5 → Predicted class = <span class="g">1 (Positive)</span>
+      </div></div>
+    </div>
+    <div class="ab"><strong>Weighted sum z = 0.39 | Output y = 0.596 → Predicted class = 1</strong></div>
+  </div>
+</div>
+
+</div><!-- end container -->
+<div style="text-align:center;padding:26px;color:var(--mut);font-size:0.82rem;border-top:1px solid var(--bdr);">
+  ✅ All in-syllabus questions solved | ⛔ 2 questions skipped (cross-validation — not in syllabus) | Good Luck! 🎯
+</div>
+</body>
+</html>
